@@ -82,6 +82,7 @@ function AdicionarTarefa() {
         tarefas += 1
         let input = document.querySelector('div.input')
         input.innerHTML = ''
+        tarefaAtivado = 0
     } else {
         alert('[ERRO] Coloque uma categoria válida!')
     }
