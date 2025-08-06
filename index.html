@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+    <header>
+        <h1>To Do List!</h1>
+    </header>
+    <main>
+        <div id="headTarefas">
+            <div id="head-Left">
+                <div class="botao" onclick="NovaCategoria()">
+                    <p>Categoria</p>
+                </div>
+            </div>
+            <div id="head-Mid">
+                <h3>Lista de Tarefas!</h3>
+                <p id="dados">Categorias: 0 | Tarefas: 0</p>
+            </div>
+            <div id="head-Right">
+                <div class="botao" onclick="NovaTarefa()">
+                    <p>Tarefa</p>
+                </div>
+            </div>
+        </div>
+        <div class="input">
+        </div>
+        <div id="bodyTarefas">
+            <p id="txtinic">Adicione uma categoria para criar tarefas!</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; DevNRinato</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
