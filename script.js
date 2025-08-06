@@ -35,6 +35,7 @@ function AdicionaCategoria() {
     let categoria = document.querySelector('input#NomeCategoria')
     categorias.push((categoria.value).toLowerCase())
     divResultante.innerHTML = `<h2>${categoria.value}</h2>`
+    categoriaAtivado = 0
     Atualizar()
 }
 
