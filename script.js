@@ -9,7 +9,7 @@ let bodyTarefas = document.querySelector('div#bodyTarefas')
 
 function Atualizar(){
     let PegaP = document.querySelector('p#dados')
-    PegaP.innerHTML = `Categorias: ${categorias.length} | Tarefas: ${tarefas}`
+    PegaP.innerHTML = `Categorias: ${categorias.length} | Tarefas: ${tarefas}` // Informação sobre tarefas
 }
 
 function NovaCategoria() {
@@ -33,10 +33,21 @@ function NovaCategoria() {
 function AdicionaCategoria() {
     let divResultante = document.querySelector(`section#categoria${categorias.length}`)
     let categoria = document.querySelector('input#NomeCategoria')
-    categorias.push((categoria.value).toLowerCase())
-    divResultante.innerHTML = `<h2>${categoria.value}</h2>`
-    categoriaAtivado = 0
-    Atualizar()
+
+    if (categoria.value.length == 0) {
+        alert(`[ERRO] Você não pode criar uma catégoria sem nome!`)
+    } else if (categorias.indexOf((categoria.value).toLowerCase()) != -1) {
+        alert(`[ERRO] A categoria ${categoria.value} já existe!`)
+    } else {
+        categorias.push((categoria.value).toLowerCase())
+        let h2 = document.createElement('h2')
+        h2.textContent = `${categoria.value.toUpperCase()}`
+        divResultante.innerHTML = ""
+        divResultante.appendChild(h2)
+        categoriaAtivado = 0
+        Atualizar() 
+    }
+
 }
 
 function NovaTarefa(){
@@ -51,7 +62,7 @@ function NovaTarefa(){
                     <p><label for="tarefa-title">Nome da tarefa </label> </p>
                     <p><label for="tarefa-categoria">Categoria </label> </p>
                     <p><label for="tarefa-desc">Descrição </label> </p>
-                    <div class="botao" onclick="AdicionarTarefa()"><p>Adicionar!</p></div>
+                    <button class="botao" onclick="AdicionarTarefa()"><p>Adicionar!</p></button>
 
                 </div>
                 <div id="input-right">
@@ -71,23 +82,31 @@ function AdicionarTarefa() {
     let TarefaTitle = document.querySelector('input#tarefa-title')
     let TarefaCategoria = document.querySelector('input#tarefa-categoria')
     let TarefaDesc = document.querySelector('textarea#tarefa-desc')
-    let criarDiv = document.createElement('article')
-    let indice = categorias.indexOf((TarefaCategoria.value).toLowerCase())
-    if (indice != -1) {
-        criarDiv.setAttribute('class','tarefa')
-        criarDiv.setAttribute('id', `tarefa${tarefas}`)
-        criarDiv.innerHTML = `<h2>${TarefaTitle.value}</h2>`
-        criarDiv.innerHTML += `<p>${TarefaDesc.value}</p>`
-        let divPai = document.querySelector(`section#categoria${Number(indice)}`)
-        divPai.appendChild(criarDiv)
-        tarefas += 1
-        let input = document.querySelector('div.input')
-        input.innerHTML = ''
-        tarefaAtivado = 0
+    if (TarefaTitle.value.length == 0 || TarefaCategoria.value.length == 0 || TarefaDesc.value.length == 0) {
+        alert('[ERRO] Preencha corretamente todos os campos antes de continuar!')
     } else {
-        alert('[ERRO] Coloque uma categoria válida!')
+        let criarDiv = document.createElement('article')
+        let h2 = document.createElement('h2')
+        let p = document.createElement('p')
+        let indice = categorias.indexOf((TarefaCategoria.value).toLowerCase())
+        if (indice != -1) {
+            criarDiv.setAttribute('class','tarefa')
+            criarDiv.setAttribute('id', `tarefa${tarefas}`)
+            h2.setAttribute('class', 'tarefa-title')
+            p.setAttribute('class','tarefa-desc')
+            h2.textContent = `${TarefaTitle.value.toUpperCase()}`
+            p.textContent = `${TarefaDesc.value}`
+            criarDiv.appendChild(h2)
+            criarDiv.appendChild(p)
+            let divPai = document.querySelector(`section#categoria${Number(indice)}`)
+            divPai.appendChild(criarDiv)
+            tarefas += 1
+            let input = document.querySelector('div.input')
+            input.innerHTML = ''
+            tarefaAtivado = 0
+        } else {
+            alert('[ERRO] Coloque uma categoria válida!')
+        }
+        Atualizar()
     }
-    Atualizar()
-
-
 }
